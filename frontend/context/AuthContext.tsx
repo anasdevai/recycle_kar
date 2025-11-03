@@ -2,12 +2,12 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-type UserShape = { uid: string; email?: string } | null;
+type UserShape = { uid: string; email?: string; fullName?: string; displayName?: string } | null;
 
 interface AuthContextType {
   user: UserShape;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, fullName: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -52,31 +52,75 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
-    const resp = await fetch(`${BACKEND_URL}/api/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-    const json = await resp.json();
-    if (!resp.ok) throw new Error(json.error || 'Login failed');
-    const data = json.data;
-    const idToken = data.idToken;
-    localStorage.setItem('idToken', idToken);
-    setUser({ uid: data.localId, email: data.email });
+    try {
+      const resp = await fetch(`${BACKEND_URL}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const json = await resp.json();
+      if (!resp.ok) {
+        // Handle specific Firebase API key errors
+        if (json.error && (json.error.includes('API key') || json.error.includes('INVALID_API_KEY'))) {
+          // Redirect to setup page
+          if (typeof window !== 'undefined') {
+            window.location.href = '/firebase-setup';
+          }
+          throw new Error('Firebase configuration error. Redirecting to setup page...');
+        }
+        throw new Error(json.error || 'Login failed');
+      }
+      const data = json.data;
+      const idToken = data.idToken;
+      localStorage.setItem('idToken', idToken);
+      setUser({ 
+        uid: data.localId, 
+        email: data.email,
+        fullName: data.fullName || data.displayName || '',
+        displayName: data.displayName || data.fullName || ''
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        throw error;
+      }
+      throw new Error('Network error. Please check if the backend server is running.');
+    }
   };
 
-  const signUp = async (email: string, password: string) => {
-    const resp = await fetch(`${BACKEND_URL}/api/signup`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-    const json = await resp.json();
-    if (!resp.ok) throw new Error(json.error || 'Signup failed');
-    const data = json.data;
-    const idToken = data.idToken;
-    localStorage.setItem('idToken', idToken);
-    setUser({ uid: data.localId, email: data.email });
+  const signUp = async (email: string, password: string, fullName: string) => {
+    try {
+      const resp = await fetch(`${BACKEND_URL}/api/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, fullName }),
+      });
+      const json = await resp.json();
+      if (!resp.ok) {
+        // Handle specific Firebase API key errors
+        if (json.error && (json.error.includes('API key') || json.error.includes('INVALID_API_KEY'))) {
+          // Redirect to setup page
+          if (typeof window !== 'undefined') {
+            window.location.href = '/firebase-setup';
+          }
+          throw new Error('Firebase configuration error. Redirecting to setup page...');
+        }
+        throw new Error(json.error || 'Signup failed');
+      }
+      const data = json.data;
+      const idToken = data.idToken;
+      localStorage.setItem('idToken', idToken);
+      setUser({ 
+        uid: data.localId, 
+        email: data.email,
+        fullName: data.fullName || data.displayName || '',
+        displayName: data.displayName || data.fullName || ''
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        throw error;
+      }
+      throw new Error('Network error. Please check if the backend server is running.');
+    }
   };
 
   const signOut = async () => {
