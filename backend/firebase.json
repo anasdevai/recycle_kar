@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "recyclekar",
+  "private_key_id": "0f6ef957fdf8f8a6433fc42a46355263a06c87f6",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCv2nhtnvsNpPIM\n8LOpQe74r5BFH1Jb5ynEJZPbKpQA78x/MBHY6eUjMHlq97yH4DpjQOMZKCcbPV7+\nZOyOqkwYK/SiQKozUl68pvzFzmVOFUXEdrRfMdpsw+9g9GZj/AuvftvLGsTcdNfY\nYwDps2AZ0Blm8uy3b9cndPUyUoX24juOmfVvVh4eBMrWlekFoSZxhjAPwrYR6E7q\nF71LjO9DXj+Op7uRaWGFfcHzQCWpQuGr6GlaavIrzGapSXUmsQ2Q/dVP3EqH3MW+\nXx/jZY+VhrnVao+yVamaNT7veN3SdP9pppH3OrI1pU9whESbRJRtCTezHBrKxm4J\nxtMNOAirAgMBAAECggEAAxUl5BGF2g+Yikhmaax+3JC02/sSy8gmU1LnOOuoHBcM\n5rGE5NVatSQIyKqt8gYShueqabjJCHKkkd5axwvhydw/6qgI1opBlQ8wI8OJMnjR\nQGbKYmK5jZwFUkJWgrcjBG8D22rE7cuyM7bP4Pr2uWKt1C9tAehFbEFApgxwXr1i\n0N+ScBk0iBOU98YVcItM2Z3yieoswxmD8F78V6j6lruIoL6qmYVEXr9VD6GoWFHo\n/bQDeWniR1fEDRb2mHKeSJxX4WaR0xJty1S3khykGqcEOm679aRwmgPsW2TZtsqm\n9Rmlj/oEfOM1gd+x4iafAalaqBsg7DnGOk71UihweQKBgQD0Nz6Cq9xEDA8cEA4Z\nUIKrcIdkyf8jIjtlGVO2aAfJpP+/hIidsnjrhM3Ylx3NZtd+iuoDSfma1Z7S4JUZ\nG3OsLorLuhQ7uLNFi+bPXFoHYMX7cYkatmIM0QsI8nCCYYMV6cBIF/X71qtL7vBp\nSNixmiXEAcNY80GaE8Dm6BMB5QKBgQC4VsHdPIbIAY+Qv78prjr5Sv4yiNVqLG2y\nX7yceKvV/qpKa1am7nr2pMy1tXAZtx585jtWuCOhVeWXRmZ5zXxi+weqkZBFAluj\nv9tkWYAiQZA2HikkaHEkCvV/9RwRk/504DbYqwjFxJH8tyYZ3eHHnRDb5Z2gZUf1\n4aoyUAV3TwKBgCR/+TzIeORGtR9pmuHXsZ/z8phyxEo4/I2Qqn1RsRBHM94o7c47\n9Wyl7aoYc+DWJREJrA4PyVmF4fX8kOwuuSwbzKzEQ+/lHA4h6b5GPEJsCUsaXfZ7\nGc52k+KjcYNbFZ95zz43LpGUNQflT1M9Cv4IXuqbpNmvibeAik04lFatAoGAN6oL\nFJGIabD+90jPovh32nuo0v265DrSTUDXpbBSw2YJajuLiREOlJgjMOO/HCTN0g17\n8a3dJITZtZqOq00/uGvxXrJiDFSv83yl9WGJbc66i30EE3huYeHlTGRpu20jM4vZ\nRAgxt/ap1tQ/byQvX6WwR5bIyHyNBFTGnjbHz8UCgYAypdHWhHu6LJoj7DAr06oH\nmwSVk6FrNpBsJ/6A6DfTRrCIzd+NEMbyXgHpd8CLlufzqwC/MlFWQzVAPCMsHXAY\nl4Vw4EBz0YytRQyYGZ378hzCNvciDWZXJ/yeKVLZN5a4jUK3PU3Mqkj8sMRAaC63\nZfhKCDd2DHNGZO0O0wQjCA==\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@recyclekar.iam.gserviceaccount.com",
+  "client_id": "112220968693481849532",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40recyclekar.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
