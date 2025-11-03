@@ -30,6 +30,7 @@ export default function DashboardPage() {
         const response = await fetch(`${BACKEND_URL}/api/protected-data`, {
           headers: {
             'Authorization': `Bearer ${idToken}`,
+            'Content-Type': 'application/json'
           },
         });
 
@@ -38,7 +39,11 @@ export default function DashboardPage() {
         }
 
         const data = await response.json();
-        setProtectedData(data.message);
+        if (data.success) {
+          setProtectedData(data.message);
+        } else {
+          throw new Error(data.error || 'Failed to fetch data');
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An error occurred');
       } finally {

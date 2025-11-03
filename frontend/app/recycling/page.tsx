@@ -50,12 +50,17 @@ export default function RecyclingPage() {
       const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000'}/api/recycling/entries`, {
         headers: {
           'Authorization': `Bearer ${idToken}`,
+          'Content-Type': 'application/json'
         },
       });
 
       if (response.ok) {
         const data = await response.json();
-        setEntries(data.entries || []);
+        if (data.success) {
+          setEntries(data.entries || []);
+        } else {
+          throw new Error(data.error || 'Failed to load entries');
+        }
       } else {
         console.error('Failed to load recycling entries');
         // Fallback to mock data for demo
@@ -117,14 +122,14 @@ export default function RecyclingPage() {
         }),
       });
 
-      if (response.ok) {
-        const data = await response.json();
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
         setEntries(prev => [data.entry, ...prev]);
         setNewEntry({ type: '', weight: '', location: '' });
         setShowAddForm(false);
       } else {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to add entry');
+        throw new Error(data.error || data.message || 'Failed to add entry');
       }
     } catch (error) {
       console.error('Error adding entry:', error);
